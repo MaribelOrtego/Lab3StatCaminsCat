@@ -14,7 +14,8 @@ library("devtools")
 
 # Download the tutorial from the repository:
 
-devtools::install_github("MaribelOrtego/Lab3StatCaminsCat")
+pak::pak("MaribelOrtego/Lab3StatCaminsCat")
+#devtools::install_github("MaribelOrtego/Lab3StatCaminsCat")
 
 # Execute the tutorial:
 

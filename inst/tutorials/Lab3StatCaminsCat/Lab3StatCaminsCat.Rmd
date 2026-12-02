@@ -40,14 +40,14 @@ knitr::opts_chunk$set(
 )
 ```
 
-# 📌 Introducció
+## 📌 Introducció
 En aquest Lab2 treballarem amb el conjunt dades  **Geyser**, realitzant una anàlisi descriptiva univariant i bivariada, així com una aproximació a la regressió lineal i la definició de factors.
 
 ::: {.infobox .caution data-latex="{caution}"}
 **Recorda establir correctament el directori de treball** abans de començar a llegir les dades.
 :::
 
-## El context: Old Faithful
+### El context: Old Faithful
 
 Old Faithful és un geyser situat al Parc Nacional de Yellowstone (Wyoming, Estats Units), una gran atracció turística.
 A @DenPre1987 es presenten les dades: "Des del dia 1 d'agost al dia 8 d'agost de 1978, un grup
@@ -57,7 +57,7 @@ La intenció de l'estudi era predir l'hora de la següent erupció, per tal de p
 de Visitants, de manera que els visitants del Parc de Yellowstone poguéssin administrar bé el seu temps."
 
 
-### Estudi de la relació entre Durada i Intèrval (continuació):
+#### Estudi de la relació entre Durada i Intèrval (continuació):
 
 Aquestes dades ja van ser introduïdes al Lab2. Començarem aquest Lab3 repetint algunes de les passes que ja vam fer. Entre d'altres, hauríeu de poder:
 
@@ -78,7 +78,7 @@ A continuació, farem l'estudi de la relació entre Durada i Intèrval i complic
 
 Som-hi. Comencem el Lab3.
 
-## El model de regressió
+### El model de regressió
 
 ::: {.infobox .caution data-latex="{caution}"}
 **És imprescindible** haver llegit la secció de Regressió lineal simple del document
@@ -87,7 +87,7 @@ Som-hi. Comencem el Lab3.
 
 :::
 
-##  Llibreries i lectura de dades
+###  Llibreries i lectura de dades
 
 Una vegada establert el directori de treball, començarem cridant les llibreries que necessitem a la sessió. A Lab1 es va fer la instal·lació de la llibreria `car`. Si per  algun motiu no la tens instal·lada, cal que revisis els continguts del Lab1. 
 
@@ -122,7 +122,7 @@ dadesgeyser$logdurada <- with(dadesgeyser, log(Durada))
 dadesgeyser$loginterval <- with(dadesgeyser, log(Interval))
 ```
 
-# Introduïm un factor
+## Introduïm un factor
 
 Els factors ens ajuden a afinar la descripció de les dades. En ocasions ja estan inclosos entre les variables. En d'altres ocasions, la primera observació de les dades ens permet definir-ne de nous.
 
@@ -148,11 +148,11 @@ dadesgeyser <- cbind(dadesgeyser, indicadordurada)
 dadesgeyser$indicadordurada <- factor(dadesgeyser$indicadordurada, labels=c('Durada curta','Durada llarga'))
 
 ```
-### 🖊Exercici:Féu un summary del factor indicadordurada
+#### 🖊Exercici:Féu un summary del factor indicadordurada
 ```{r exercici_summary, exercise=TRUE}
 ```
 
-#  Estudi de la relació entre variables
+##  Estudi de la relació entre variables
 
 El món no és univariant. Abans d'estudiar les variables multivariants, podem descriure les relacions dos a dos entre variables. 
 
@@ -166,12 +166,12 @@ La funció `scatterplot` de `car` ens permet realitzar aquesta representació. R
 car::scatterplot(loginterval~logdurada, smooth=FALSE, regLine=FALSE, boxplots=FALSE, data=dadesgeyser, xlim=c(0,1), ylim=c(0,4.5))
 ```
 
-### 🖊Exercici: Quin eren els valors màxims i mínims de les variables? Cal modificar quelcom de la gràfica? Escriu el codi corresponent.
+#### 🖊Exercici: Quin eren els valors màxims i mínims de les variables? Cal modificar quelcom de la gràfica? Escriu el codi corresponent.
 ```{r exercici_valorsmaxmin, exercise=TRUE}
 
 ```
 
-## Mesura de la relació lineal
+### Mesura de la relació lineal
 
 Recordem que al Lab anterior vam calcular la covariància i la correlació de les dues variables.
 
@@ -193,7 +193,7 @@ Observem que obtenim un valor de correlació mig-alt, que correspon al que haví
 
 Existeixen d'altres coeficients de correlació (Kendall, Spearman), que mesuren dependències més generals. No els farem servir de moment.
 
-# Model de  Regressió lineal simple (mínims quadrats)
+## Model de  Regressió lineal simple (mínims quadrats)
 
 Volem dibuixar la recta de regressió lineal de Y respecte a X utilitzant el mètode de mínims quadrats, $$  Y= \beta_0 + \beta_1 X $$.
 
@@ -217,17 +217,17 @@ var(dadesgeyser$loginterval)
 cov(dadesgeyser$logdurada, dadesgeyser$loginterval)
 ```
 
-### 🖊Exercici: Calcula el pendent i l'ordenada a l'origen de la recta de regressió
+#### 🖊Exercici: Calcula el pendent i l'ordenada a l'origen de la recta de regressió
 ```{r exercici_pendentiordenada, exercise=TRUE}
  
 ```
 
-### 🖊Exercici: Representa l'scatterplot de les dues variables i afegeix la recta de regressió utilitzant la instrucció `abline`.
+#### 🖊Exercici: Representa l'scatterplot de les dues variables i afegeix la recta de regressió utilitzant la instrucció `abline`.
 ```{r exercici_regressio, exercise=TRUE}
  
 ```
 
-##  Model lineal inicial i validació
+###  Model lineal inicial i validació
 
 El model de regressió lineal simple complert des del punt de vista estadístic precisa d'una sèrie d'hipòtesis que ens permeten valorar si l'ajust és adequat i la qualitat de l'ajust lineal.
 
@@ -237,7 +237,7 @@ Les hipòtesis del model lineal de mínims quadrats s'estableixen sobre els resi
 
 El pas a pas serà sempre el mateix: 1) Crida del model; 2) Verificació de les hipòtesis del model; 3) Si les hipòtesis es compleixen, interpretació del `summary` del model i 4) Nova iteració si es requereix algun canvi
 
-### Interpretació complerta del model: pas a pas 
+#### Interpretació complerta del model: pas a pas 
 
 El model estadístic de regressió lineal (tant simple com múltiple) es basa en les hipòtesis sobre els residus. La validació d'aquestes hipòtesis és **imprescindible**. Si les hipòtesis no es compleixen, la interpretació posterior sobre el model no té sentit. 
 
@@ -262,7 +262,7 @@ Si la hipòtesis que no es compleix és la de normalitat, no podem interpretar c
 :::
 
 
-## El model de Regressió lineal simple per OldFaithful
+### El model de Regressió lineal simple per OldFaithful
 
 Volem predir el logintervar a partir de la logdurada, amb un model de regressió lineal simple estimat per mínins quadrats:
 
@@ -280,7 +280,7 @@ par(mfrow=c(1,1))
 
 Els interpretarem millor si els visualitzem un a un:
 
-### Gràfic 1: residus vs predits
+#### Gràfic 1: residus vs predits
 
 Amb el gràfic de  residus vs valors predits comprovarem visualment tres de les hipotesis: 1) residus centrats; 2) residus homocedàstics (igual variància) i 3) residus incorrelacionats:
 
@@ -290,7 +290,7 @@ plot(LinearModel.0, which=1)
 
 Observant el gràfic, no podem rebutjar que els residus siguin centrats, homocedàstics i incorrelacionats.
 
-### Gràfic2: Normalitat
+#### Gràfic2: Normalitat
 ```{r, graf2, fig.cap="Gràfics de diagnòstic del model de regressió simple loginterval ~ logdurada"}
 plot(LinearModel.0, which=2)
 ```
@@ -312,7 +312,7 @@ O la funció de distribució empírica dels  residus, la que reescalem per a gen
 plot(ecdf(LinearModel.0$residuals))
 ```
 
-### 🖊Exercici:
+#### 🖊Exercici:
 ```{r  residus-quiz, echo=FALSE}
 quiz(
 question("Els residus",
@@ -332,7 +332,7 @@ car::qqPlot(LinearModel.0$residuals)
 
 Observant el gràfic, no podem rebutjar que la distribució dels residus sigui normal.
 
-### Gràfic3: Residus vs predits, reescalat
+#### Gràfic3: Residus vs predits, reescalat
 
 Aquest gràfic complementa el gràfic de residus vs valors predits. El reescalat de l'eix de residus permet visualitzar millor (l'absència) incorrelació que al gràfic 1.
 
@@ -340,7 +340,7 @@ Aquest gràfic complementa el gràfic de residus vs valors predits. El reescalat
 plot(LinearModel.0, which=3)
 ```
 
-### Gràfic4: Leverage
+#### Gràfic4: Leverage
 
 Aquest gràfic no forma part estrictament de la comprovació de les hipòtesis del model. Probablement es va afegir als gràfics per defecte per a completar els quatre, però resulta d'utilitat. verifiquem els punts influents, els punts *palanca*, en anglès *leverage points* i mesurem la seva influència. En general, no s'aconsella eliminar els punts influents, però cal ser conscients que ho són per a fer les interpretacions posteriors. Considerarem influents aquells valors que presenten una distància de Cook de 0.5 o superior.
 
@@ -350,7 +350,7 @@ plot(LinearModel.0, which=4)
 
 Veient el gràfic, descartem que hi hagi valors influents que afectin el model.
 
-### El resum del model
+#### El resum del model
 Un cop verificades les hipòtesis del model, podem procedir a interpretar el resum del model:
 
 ```{r, summLM0}
@@ -367,7 +367,7 @@ Cal observar
 
 Observació: En el cas del model de regressió lineal simple, el coeficient de determinació és el quadrat del coeficient de correlació entre les varibles. Això no es compleix per models de regressió lineal múltiple.
 
-### 🖊Exercici:
+#### 🖊Exercici:
 ```{r  summaryM0-quiz, echo=FALSE}
 quiz(
 question("Al summary del Model0",
@@ -379,7 +379,7 @@ question("Al summary del Model0",
    )    
 ```
 
-### Visualització del model estimat
+#### Visualització del model estimat
 
 Podem representar la recta de regressió lineal simple estimada sobre de l'`scatterplot`. La instrucció `abline` ens permet cridar directament el model, o bé podríem proporcionar els paràmetres:
 
@@ -388,7 +388,7 @@ scatterplot(loginterval~logdurada, xlim=c(0,1.8), ylim=c(0,5), regLine=FALSE, sm
 abline(LinearModel.0, col=4)
 ```
 
-#  Model de regressió afegint un factor
+##  Model de regressió afegint un factor
 
 En les representacions univariades vam veure que es podien visualitzar dos grups, corresponents a durades/intèrvals curts i llargs. Hem definit un factor per a representar aquesta característica. Ara utilitzarem el factor per a millorar el model de regressió lineal.
 
@@ -398,7 +398,7 @@ Veiem que el logintèrval té característiques diferents segons la durada:
 boxplot(loginterval~indicadordurada, ylab='loginterval', xlab='indDurada', data=dadesgeyser)
 ```
 
-## Model de regressió amb factor. Interacció simple
+### Model de regressió amb factor. Interacció simple
 
 Establim un nou model de regressió lineal. Hi introduïm el factor, de manera que es podria considerar com a múltiple (més d'una variable predictora). Observem que introduïm l'indicador amb un + . Així l'indicador només afecta $\beta_0$, i per tant tindrem un $\beta_0$ per a cadascun dels nivells del factor (en aquest cas, un per les durades curtes i un altre per les durades llargues). Això correspon a generar dues rectes de regressió paral·leles, amb diferents ordenades a l'origen.
 
@@ -429,7 +429,7 @@ El valor $\beta_{0_{altra}}$ en realitat és el canvi $\Delta \beta_{0_{altra}}$
 $\beta_{0_{altra}}=\beta_{0_{ref}}+\Delta \beta_{0_{altra}}$.
 :::
 
-### 🖊Exercici:
+#### 🖊Exercici:
 ```{r  summaryM1-quiz, echo=FALSE}
 quiz(
 question("Al summary del Model1",
@@ -450,7 +450,7 @@ abline(a=LinearModel.1$coeff[1], b=LinearModel.1$coeff[2], col=4)
 abline(a=LinearModel.1$coeff[1]+LinearModel.1$coeff[3], b=LinearModel.1$coeff[2], col=2)
 ```
 
-##  Model amb interacció completa 
+###  Model amb interacció completa 
 
 El model lineal més complex que podem generar amb una variable predictora i un factor és el que inclou la interacció complerta. 
 
@@ -483,7 +483,7 @@ $\beta_{0_{altra}}=\beta_{0_{ref}}+\Delta \beta_{0_{altra}}$.
 Per $\beta_{1}$ tenim una situació similar.
 :::
 
-### 🖊Exercici:
+#### 🖊Exercici:
 ```{r  summaryM2-quiz, echo=FALSE}
 quiz(
 question("Al summary del Model2",
@@ -516,7 +516,7 @@ Si no necessitem comparar models visualment, podem utilitzar l'`scatterplot` con
 scatterplot(loginterval~logdurada | indicadordurada, smooth=FALSE, boxplots=FALSE, by.groups=TRUE, data=dadesgeyser)
 ```
 
-##  Predicció
+###  Predicció
 
 Amb freqüència voldrem utilitzar el model ajustat per a realitzar prediccions. Caldrà generar un data frame amb la mateixa estructura que el df original, que contingui les observacions per a les que volem obtenir les prediccions. Obtindrem la predicció amb la instrucció `predict`
 
@@ -532,21 +532,21 @@ prediccio <- data.frame(valref,valpred, logintervalPreditLM, IntervalPreditLM )
 prediccio
 ```
 
-# Conclusió {-}
+## Conclusió {-}
 
 Amb aquest apartat hem acabat l’anàlisi descriptiva i la introducció al model de regressió lineal simple complert amb les dades d'Old Faithful
 
-# References
+## References
 
 <div id="refs"></div>
 
-#  About / Canvis {-}
+##  About / Canvis {-}
 
 Material creat per M. Ortego per les Assignatures de l'àmbit estadístic de l' ETSECCPB - UPC.
 
-Versió 1.0
+Versió 1.1
 
-#  Crèdits {-}
+##  Crèdits {-}
 
 <a href="https://www.flaticon.com/free-icons/travel" title="travel icons">Travel icons created by IconBaandar - Flaticon</a>
 
